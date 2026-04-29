@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chi vuol essere Fabio?</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+  <body class="game-only">
+    <div class="game-area">
+      <div class="game-header-row">
+        <h2 class="site-title">Chi vuol essere Fabio?</h2>
+        <div class="header-controls">
+          <button id="musicToggle" class="music-toggle" title="Musica">🔈</button>
+          <a class="back-link" href="index.html">← Torna all'hub</a>
+        </div>
+      </div>
+
+      <div class="fabio-quiz">
+        <div id="intro" class="intro">FABIO! SCEGLI IL CONCORRENTE!</div>
+
+        <div id="questionBox" class="question-box hidden" aria-live="polite"></div>
+
+        <div id="answers" class="answers" role="list"></div>
+
+        <div id="feedback" class="feedback muted" aria-live="polite"></div>
+      </div>
+    </div>
+    <!-- Background audio (local file). Place `music/milionario.mp3` in the project. -->
+    <audio id="bgAudioFabio" src="music/milionario.mp3" loop preload="auto" autoplay playsinline></audio>
+    <script defer src="js/fabio.js"></script>
+  </body>
+</html>

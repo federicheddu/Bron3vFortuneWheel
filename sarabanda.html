@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sarabanda - Quiz Musicale</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body class="game-only">
+  <div class="game-area">
+    <div class="game-header-row">
+      <h2 class="site-title">Sarabanda</h2>
+      <div class="header-controls">
+        <a class="back-link" href="index.html">← Torna all'hub</a>
+      </div>
+    </div>
+
+    <div class="sarabanda-box" style="width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:center;gap:18px">
+      <div id="trackCounter" class="intro">Traccia 1 di 4</div>
+      <div id="trackTitle" class="question-box hidden" style="min-height:64px;font-size:28px">--</div>
+
+      <div class="controls" style="display:flex;gap:14px;align-items:center;justify-content:center;">
+        <button id="playPause" class="btn">Play</button>
+        <button id="restart" class="btn">Ricomincia</button>
+        <button id="nextTrack" class="btn">Avanti</button>
+        <button id="revealBtn" class="btn">Mostra soluzione</button>
+      </div>
+
+      <div id="timerDisplay" class="small">Tempo rimanente: 30s</div>
+
+      <div id="hint" class="hint">Ogni traccia dura al massimo 30 secondi. Indovina la canzone!</div>
+    </div>
+
+    <!-- single audio element switched per track -->
+    <audio id="sarabandaAudio" preload="auto"></audio>
+  </div>
+
+  <script defer src="js/sarabanda.js"></script>
+</body>
+</html>
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sarabanda</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+  <body class="game-only">
+    <div class="game-area placeholder-game">
+      <div class="game-header-row">
+        <h2 class="site-title">Sarabanda</h2>
+        <a class="back-link" href="index.html">← Torna all'hub</a>
+      </div>
+      <div class="placeholder-content">Placeholder per Sarabanda</div>
+    </div>
+  </body>
+</html>

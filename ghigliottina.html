@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>La Ghigliottina — Chi vuol essere Fabio?</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body class="game-only">
+  <div class="game-area ghigliottina">
+    <div class="game-header-row">
+      <h2 class="site-title">La Ghigliottina</h2>
+      <div class="header-controls">
+        <button id="musicToggleGh" class="music-toggle" title="Musica">🔈</button>
+        <a class="back-link" href="index.html">← Torna all'hub</a>
+      </div>
+    </div>
+
+    <div class="ghigliottina-box">
+      <p class="intro">Scegli la parola giusta tra le due opzioni.</p>
+      <div class="play-row">
+        <div id="pairs" class="pairs"></div>
+      </div>
+
+      <div id="feedback" class="feedback muted" aria-live="polite"></div>
+
+      <div id="accumulator" class="accumulator" aria-live="polite">
+        <div class="accum-title">Risposte corrette</div>
+        <div id="accumList" class="accum-list"></div>
+      </div>
+    </div>
+    <!-- Background audio (local file). Place `music/ghigliottina.mp3` in the project. -->
+    <audio id="bgAudioGh" src="music/ghigliottina.mp3" loop preload="auto" autoplay playsinline></audio>
+  </div>
+
+  <script defer src="js/ghigliottina.js"></script>
+</body>
+</html>

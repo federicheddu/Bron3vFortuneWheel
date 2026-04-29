@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>L'ubriaco della fortuna</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+</body>
+  <body class="game-only">
+    <div class="game-area" id="game-container">
+      <div class="wheel-game">
+        <div class="game-header-row">
+          <h2 class="site-title">L'ubriaco della fortuna</h2>
+          <a class="back-link" href="index.html">← Torna all'hub</a>
+        </div>
+
+        <div class="phrase-box" id="phraseBox" aria-live="polite"></div>
+
+        <form id="guessForm" class="guess-form">
+          <input id="guessInput" type="text" placeholder="Prova ad indovinare la frase" autocomplete="off">
+          <button id="guessBtn" type="submit">Indovina</button>
+        </form>
+
+        <div id="message" class="message"></div>
+        <div id="attempts" class="attempts" aria-live="polite"></div>
+
+        <div id="alphabetWrap" class="alphabet-wrap">
+          <div id="alphabet" class="alphabet"></div>
+        </div>
+      </div>
+    </div>
+    <script defer src="js/wheel.js"></script>
+  </body>
+</html>

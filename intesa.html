@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>L'intesa vincente</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+  <body class="game-only">
+    <div class="game-area">
+      <div class="game-header-row">
+        <h2 class="site-title">L'intesa vincente</h2>
+        <div class="header-controls">
+          <button id="musicToggleIntesa" class="music-toggle" title="Musica">🔈</button>
+          <a class="back-link" href="index.html">← Torna all'hub</a>
+        </div>
+      </div>
+
+      <div class="intesa-ui">
+        <div class="status-row">
+          <div class="score">Punteggio: <span id="score">0</span></div>
+          <div class="hint muted">Premi <strong>Spazio</strong> per iniziare / fermare</div>
+        </div>
+
+        <div class="timer-box" id="timerBox">
+          <div id="timer" class="timer">01:30</div>
+        </div>
+
+        <div id="wordBox" class="word-box">--</div>
+
+        <div id="prompt" class="prompt hidden" role="dialog" aria-modal="true">
+          <div class="prompt-text">La parola è stata indovinata?</div>
+          <div class="prompt-actions">
+            <button id="btnYes" class="btn">Sì</button>
+            <button id="btnNo" class="btn">No</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Background audio for Intesa (place music/intesa.mp3 in project) -->
+    <audio id="bgAudioIntesa" src="music/intesa.mp3" loop preload="auto" autoplay playsinline></audio>
+  <script defer src="js/intesa.js"></script>
+  </body>
+</html>

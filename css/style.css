@@ -1,0 +1,303 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --text:#ffffff;
+  --muted:#94a3b8;
+  --accent:#6ee7b7;
+  --glass: rgba(255,255,255,0.03);
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,var(--bg) 0%, #071023 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:1100px;margin:0 auto;padding:28px}
+.site-header{padding:36px 0}
+.site-header .container{ text-align:center }
+.site-title{margin:0;font-size:48px;letter-spacing:0.4px;font-weight:800}
+.site-sub{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:20px}
+.card{display:block;padding:28px;border-radius:var(--radius);background:linear-gradient(180deg,var(--card),rgba(11,18,32,0.7));text-decoration:none;color:inherit;box-shadow:0 8px 26px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.04);transition:transform .18s ease, box-shadow .18s ease;min-height:140px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.card:hover{transform:translateY(-8px);box-shadow:0 22px 46px rgba(2,6,23,0.65)}
+.card h2{margin:0 0 10px;font-size:20px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.site-footer{padding:24px 0;color:var(--muted);font-size:13px}
+
+.game-page{padding:28px 0}
+.game-header{display:flex;align-items:center;justify-content:space-between}
+.back-link{color:var(--accent);text-decoration:none;font-weight:600}
+.game-area{margin-top:20px;padding:36px;border-radius:10px;background:var(--glass);border:1px dashed rgba(255,255,255,0.04);min-height:420px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+/* Wheel game styles (TV-friendly, larger UI) */
+.wheel-game{width:100%;max-width:1100px}
+.phrase-box{font-size:48px;letter-spacing:6px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);min-height:140px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;word-break:normal;overflow-wrap:normal}
+.phrase-word{display:inline-block;white-space:nowrap;margin-right:28px}
+.phrase-letter{display:inline-block;padding:12px 16px;border-radius:8px;background:rgba(255,255,255,0.02);min-width:36px;text-align:center;font-weight:700}
+.guess-form{display:flex;gap:12px;margin-top:20px}
+.guess-form input{flex:1;padding:14px 18px;border-radius:10px;border:1px solid rgba(255,255,255,0.05);background:transparent;color:inherit;font-size:20px}
+.guess-form button{padding:12px 18px;border-radius:10px;border:0;background:var(--accent);color:#032018;font-weight:800;font-size:18px}
+.message{margin-top:16px;font-weight:800;color:var(--muted);font-size:18px}
+.message.warn{color:#ffb4b4}
+.message.success{color:var(--accent)}
+.alphabet-wrap{margin-top:24px}
+.alphabet{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.letter-btn{padding:12px 14px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.03);cursor:pointer;color:var(--muted);font-size:18px}
+.letter-btn.disabled{opacity:0.35;cursor:default}
+.hidden{display:none}
+
+/* Attempts / whiskey */
+.attempts{margin-top:10px;font-size:18px;font-weight:800;color:var(--muted)}
+.whiskey{margin-top:8px;font-size:40px;line-height:1;opacity:0;transition:opacity .22s ease, transform .32s ease}
+.whiskey.show{opacity:1;transform:translateY(-6px) scale(1.05)}
+
+/* reveal animations */
+.phrase-letter.revealed{animation:pop .28s ease both}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+
+.phrase-box.celebrate{animation:celebrate .9s ease both}
+@keyframes celebrate{0%{filter:brightness(1)}50%{transform:translateY(-6px) scale(1.02);filter:brightness(1.08)}100%{transform:none}}
+
+.message.animate{animation:flash .6s ease}
+@keyframes flash{0%{opacity:1}50%{opacity:.2}100%{opacity:1}}
+
+/* TV global adjustments for larger displays */
+@media (min-width:1280px){
+  .site-title{font-size:40px}
+  .site-sub{font-size:18px}
+  .card{padding:28px}
+  .card h2{font-size:22px}
+  .card p{font-size:16px}
+  .container{max-width:1400px}
+  .site-footer{font-size:15px}
+  .game-area{min-height:520px}
+}
+
+/* Fullscreen game-only pages: make the game-area occupy the viewport */
+.game-only, .game-only html, .game-only body {height:100%; margin:0}
+.game-only{position:relative}
+.game-only .game-area{
+  margin:0; min-height:100vh; width:100%;
+  padding: clamp(20px, 4vw, 64px);
+  border-radius:0; border:0; box-shadow:none;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+}
+.game-only .wheel-game, .game-only .wordle-game, .game-only .placeholder-game{
+  width:100%; max-width:1400px;
+}
+
+/* Header row and back-link placement inside it */
+.game-header-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}
+.game-header-row .site-title{margin:0}
+.game-header-row .back-link{background:rgba(2,6,23,0.55);padding:10px 14px;border-radius:10px;color:var(--accent);text-decoration:none;font-weight:800;backdrop-filter:blur(6px)}
+.game-header-row .back-link:focus{outline:2px solid rgba(110,231,183,0.22)}
+.game-header-row .back-link svg{vertical-align:middle}
+
+/* Fixed header for game-only pages: keep title and back-link always visible */
+.game-only .game-header-row{
+  position:fixed;
+  top:0; left:0; right:0;
+  min-height:72px;
+  /* much larger side padding to keep header content away from screen edges */
+  padding-left: clamp(28px, 8vw, 160px);
+  padding-right: clamp(28px, 8vw, 160px);
+  /* add extra top padding so header content is pushed downward */
+  padding-top: clamp(18px, 5vw, 56px);
+  padding-bottom: 12px;
+  margin:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  /* transparent background as requested */
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom:1px solid rgba(255,255,255,0.02);
+  z-index:400;
+}
+
+/* Ensure game content is pushed below the fixed header (account for variable top padding) */
+.game-only .game-area{padding-top:calc(72px + clamp(18px, 5vw, 56px) + clamp(20px, 4vw, 64px));}
+
+@media (min-width:1280px){
+  .game-header-row{margin-bottom:28px}
+  .game-header-row .back-link{padding:14px 18px;font-size:18px}
+}
+
+/* Intesa specific styles */
+.intesa-ui{width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.status-row{width:100%;display:flex;justify-content:space-between;align-items:center}
+.status-row .score{font-size:20px;font-weight:800}
+.timer-box{display:flex;align-items:center;justify-content:center;width:100%}
+.timer{font-size:84px;font-weight:900;letter-spacing:6px;background:rgba(255,255,255,0.02);padding:18px 28px;border-radius:14px}
+.word-box{margin-top:12px;font-size:56px;font-weight:800;white-space:nowrap}
+.hint{font-size:16px}
+
+.prompt{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.prompt-text{font-size:22px;font-weight:800}
+.prompt-actions{display:flex;gap:14px}
+.prompt .btn{padding:12px 18px;border-radius:10px;border:0;background:var(--accent);color:#032018;font-weight:800}
+.prompt .btn:active{transform:translateY(1px)}
+
+.hidden{display:none}
+
+@media (min-width:1280px){
+  .timer{font-size:120px;padding:26px 36px}
+  .word-box{font-size:72px}
+}
+
+/* Fabio quiz styles */
+.fabio-quiz{width:100%;max-width:1200px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.intro{font-size:20px;font-weight:700;color:var(--muted)}
+.question-box{font-size:32px;font-weight:800;padding:18px 20px;border-radius:10px;background:rgba(255,255,255,0.02);min-height:80px;display:flex;align-items:center;justify-content:center;text-align:center}
+.answers{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:10px}
+.answer{min-width:220px;flex:1 1 220px;max-width:360px;padding:16px;border-radius:12px;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;border:1px solid rgba(255,255,255,0.03);transition:transform .12s ease,box-shadow .12s ease}
+.answer.hidden{opacity:0;transform:translateY(8px);pointer-events:none}
+.answer.visible{opacity:1;transform:none}
+.answer.active{background:#FFD166;color:#1b2b00;font-weight:900;box-shadow:0 10px 30px rgba(34,28,6,0.25)}
+.answer.correct{background:#2f8f4a;color:var(--text);font-weight:900;box-shadow:0 12px 34px rgba(34,64,40,0.25)}
+.answer.wrong{background:#e85959;color:var(--text);font-weight:900;box-shadow:0 12px 34px rgba(64,28,28,0.18)}
+.feedback{font-size:18px;font-weight:800}
+
+@media (min-width:1280px){
+  .question-box{font-size:44px;padding:24px}
+  .answer{font-size:24px;padding:20px;min-width:260px}
+}
+
+/* Lyrics player styles */
+.lyrics-player{width:100%;max-width:1400px;display:flex;flex-direction:column;align-items:stretch;gap:14px;flex:1;min-height:0}
+/* make the player fill the remaining vertical space */
+.game-only .game-area{display:flex;flex-direction:column;min-height:100vh}
+.player-embed{position:relative;width:100%;flex:1;min-height:0;background:#000;border-radius:8px;overflow:hidden}
+.player-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lyrics-player .hint{font-size:16px;color:var(--muted);text-align:center}
+
+@media (min-width:1280px){
+  .player-embed{height:auto}
+}
+
+
+/* Wordle specific styles */
+.wordle-game{width:100%;max-width:980px}
+.game-header-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wordle-grid{display:grid;grid-template-rows:repeat(6,1fr);gap:12px;margin-top:18px}
+.wordle-row{display:flex;gap:12px;justify-content:center}
+.tile{width:84px;height:84px;border-radius:10px;background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;letter-spacing:2px}
+.tile.absent{background:#2b2f33;color:#9aa0a6}
+.tile.present{background:#b69b2f;color:#06110b}
+.tile.correct{background:#2f8f4a;color:#06110b}
+.tile.reveal{animation:flip .6s ease both}
+@keyframes flip{0%{transform:rotateX(0deg)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0deg)}}
+
+.guess-form{display:flex;gap:12px;margin-top:18px;align-items:center}
+.guess-form input{flex:1;padding:14px 18px;border-radius:10px;border:1px solid rgba(255,255,255,0.05);background:transparent;color:inherit;font-size:20px;text-transform:uppercase}
+.guess-form button{padding:12px 18px;border-radius:10px;border:0;background:var(--accent);color:#032018;font-weight:800;font-size:18px}
+
+.small{font-size:14px;color:var(--muted);margin-top:10px}
+
+@media (min-width:1280px){
+  .tile{width:110px;height:110px;font-size:44px}
+  .wordle-grid{gap:18px}
+}
+
+/* Popup overlay for alerts (FABIO BEVE) */
+.popup-overlay{position:fixed;inset:0;background:rgba(2,6,23,0.72);display:flex;align-items:center;justify-content:center;z-index:120}
+.popup{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:28px;border-radius:14px;min-width:320px;max-width:720px;text-align:center;box-shadow:0 12px 40px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.04)}
+.popup h3{margin:0 0 8px;font-size:28px}
+.popup p{margin:0 0 18px;color:var(--muted);font-size:18px}
+.popup .btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--accent);color:#032018;font-weight:800;text-decoration:none;border:0;cursor:pointer}
+.popup .emoji{font-size:44px;margin-bottom:8px;display:block}
+
+@media (min-width:1280px){
+  .popup{padding:36px;border-radius:16px}
+  .popup h3{font-size:34px}
+  .popup p{font-size:20px}
+}
+
+/* Fullscreen autoplay overlay fallback (shown when browser blocks audible autoplay) */
+.autoplay-overlay{position:fixed;inset:0;background:rgba(2,6,23,0.78);display:flex;align-items:center;justify-content:center;z-index:220;color:#fff;font-size:28px;padding:20px;cursor:pointer}
+.autoplay-overlay.hidden{display:none}
+.autoplay-overlay:focus{outline:3px solid rgba(110,231,183,0.18)}
+
+
+.site-sub{margin:6px 0 0;color:var(--muted);font-size:14px}
+@media (max-width:520px){.container{padding:18px}.site-title{font-size:32px}}
+
+@media (min-width:900px){
+  /* On medium+ screens show 4 cards per row */
+  .grid{grid-template-columns:repeat(4,1fr);gap:28px}
+  .card{padding:34px;min-height:170px}
+  .card h2{font-size:22px}
+  .card p{font-size:15px}
+}
+
+@media (min-width:1280px){
+  .site-title{font-size:72px}
+  .grid{gap:32px}
+  .card{padding:40px;min-height:200px}
+  .card h2{font-size:26px}
+}
+
+/* Ghigliottina styles */
+.ghigliottina-box{width:100%;max-width:980px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.ghigliottina-box .intro{font-size:18px;color:var(--muted);text-align:center}
+
+.play-row{display:flex;flex-direction:column;gap:18px;width:100%;align-items:center}
+.pairs{display:flex;gap:22px;margin-top:8px;align-items:center;justify-content:center}
+.pair-btn{min-width:380px;max-width:520px;padding:26px 32px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.10);cursor:pointer;font-size:30px;font-weight:900;color:var(--bg-text, #e6eef6);display:flex;align-items:center;justify-content:center;transition:transform .28s ease,opacity .28s ease}
+.pair-btn.left{transform-origin:center right}
+.pair-btn.right{transform-origin:center left}
+.pair-btn.active{box-shadow:0 20px 40px rgba(0,0,0,0.45);background:#FFD166;color:#1b2b00}
+.pair-btn.vibrate{animation:vibrate .28s linear}
+.pair-btn.fall{animation:fall .9s cubic-bezier(.2,.8,.3,1) forwards}
+.pair-btn.slide-left{animation:slideLeft .6s ease forwards}
+.pair-btn:focus{outline:2px solid rgba(110,231,183,0.18)}
+.pair-btn .word{padding:6px 8px}
+.pair-btn .word.correct{background:linear-gradient(180deg,#2f8f4a,#26733a);color:var(--text);padding:6px 10px;border-radius:8px}
+
+.accumulator{width:100%;min-height:80px;background:rgba(255,255,255,0.02);border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.03);margin-top:18px;display:flex;flex-direction:column;align-items:center}
+.accum-title{font-size:14px;color:var(--muted);font-weight:800;margin-bottom:8px}
+.accum-list{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center}
+.accum-item{padding:12px 16px;border-radius:10px;background:rgba(255,255,255,0.03);font-weight:800;min-width:140px;text-align:center}
+
+.pair-btn.faded{opacity:0.28}
+
+/* Final screen styles */
+.final-title{font-size:32px;font-weight:900;margin-bottom:18px;text-align:center}
+.final-list{display:flex;flex-direction:row;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center}
+.final-list.enlarge{gap:32px}
+.final-list.enlarge .accum-item{font-size:30px;padding:20px 26px;min-width:220px}
+.final-timer{margin-top:18px;font-size:20px;font-weight:800;color:var(--muted);text-align:center}
+
+@keyframes vibrate{0%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}100%{transform:translateX(0)}}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg)}60%{transform:translateY(40px) rotate(2deg)}100%{transform:translateY(600px) rotate(8deg);opacity:0}}
+@keyframes slideLeft{0%{transform:translateX(0)}100%{transform:translateX(-140%);opacity:0}}
+.controls{margin-top:12px}
+.controls .btn{padding:10px 14px;border-radius:10px;background:var(--accent);color:#032018;border:0;font-weight:800}
+
+@media (min-width:1280px){
+  .pair{font-size:22px;padding:18px}
+}
+
+/* Connection game styles */
+.conn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%;margin-top:12px}
+@media (max-width:900px){
+  .conn-grid{grid-template-columns:repeat(2,1fr);}
+}
+.conn-word{padding:18px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);font-weight:800;cursor:pointer;font-size:18px;text-align:center;color:var(--text)}
+.conn-word.selected{background:#FFD166;color:#1b2b00;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+.conn-word.found{background:#2f8f4a;color:var(--text);cursor:default;opacity:0.95}
+.conn-word.wrong{animation:shake .6s ease}
+.conn-desc{margin-top:18px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));font-size:18px;font-weight:700}
+@keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-6px)}100%{transform:translateX(0)}}
+
+/* Found groups area */
+.found-area{width:100%;margin-top:18px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.found-group{width:100%;background:transparent;border-radius:0;padding:0;border:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.found-words{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.found-group .accum-item{background:rgba(255,255,255,0.03);color:var(--text);padding:8px 12px;border-radius:8px;font-weight:800;border:1px solid rgba(255,255,255,0.03)}
+.found-desc{color:var(--text);background:transparent;padding:0;margin:0;font-weight:800}

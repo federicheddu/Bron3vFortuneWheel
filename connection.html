@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Connection</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body class="game-only">
+  <div class="game-area">
+    <div class="game-header-row">
+      <h2 class="site-title">Connection</h2>
+      <div class="header-controls">
+        <a class="back-link" href="index.html">← Torna all'hub</a>
+      </div>
+    </div>
+
+    <div class="connection-box" style="width:100%;max-width:1200px;display:flex;flex-direction:column;align-items:center;gap:18px">
+      <div class="intro">Trova le quadruple correlate. Seleziona 4 parole per fare la prova.</div>
+
+      <div id="connGrid" class="conn-grid" role="grid" aria-label="Parole connection"></div>
+
+      <div class="conn-controls" style="display:flex;gap:12px;align-items:center;">
+        <button id="clearSel" class="btn">Annulla selezione</button>
+      </div>
+
+      <div id="connFeedback" class="message muted" aria-live="polite"></div>
+
+      <div id="connDesc" class="conn-desc hidden"></div>
+
+      <div id="foundArea" class="found-area"></div>
+    </div>
+  </div>
+
+  <script defer src="js/connection.js"></script>
+</body>
+</html>
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Connection</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+  <body class="game-only">
+    <div class="game-area placeholder-game">
+      <div class="game-header-row">
+        <h2 class="site-title">Connection</h2>
+        <a class="back-link" href="index.html">← Torna all'hub</a>
+      </div>
+      <div class="placeholder-content">Placeholder per Connection</div>
+    </div>
+  </body>
+</html>

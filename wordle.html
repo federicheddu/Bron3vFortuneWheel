@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wordle</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+  <body class="game-only">
+    <div class="game-area">
+      <div class="wordle-game" id="wordleGame">
+        <div class="game-header-row">
+          <h2 class="site-title">Wordle</h2>
+          <a class="back-link" href="index.html">← Torna all'hub</a>
+        </div>
+
+        <div class="wordle-grid" id="grid" aria-live="polite"></div>
+
+        <form id="wordleForm" class="guess-form">
+          <input id="guessWord" type="text" maxlength="6" placeholder="Inserisci parola" autocomplete="off">
+          <button id="guessBtn" type="submit">Prova</button>
+          <button id="resetBtn" type="button">Reset</button>
+        </form>
+
+        <div id="wordleMessage" class="message" aria-live="polite"></div>
+      </div>
+    </div>
+    <script defer src="js/wordle.js"></script>
+  </body>
+</html>
